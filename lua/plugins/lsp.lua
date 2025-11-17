@@ -22,7 +22,9 @@ return {
     },
     config = function()
       require("lspconfig").lua_ls.setup({})
+      -- vim.lsp.config.lua_ls.setup({})
       require("lspconfig").pylsp.setup({
+      -- vim.lsp.config.pylsp.setup({
         settings = {
           pylsp = {
             configuationSources = { "pycodestyle" },
@@ -34,6 +36,7 @@ return {
       })
       -- require("lspconfig").pyright.setup({})
       require("lspconfig").pyright.setup({
+      -- vim.lsp.config.pyright.setup({
         settings = {
           python = {
             analysis = {

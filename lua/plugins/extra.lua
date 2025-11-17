@@ -6,9 +6,9 @@ return {
     -- event = "BufRead",
     dependencies = {"lilydjwg/fcitx.vim"},
   },
-  {
-    "lilydjwg/fcitx.vim",
-    lazy = false,
-  },
+  -- {
+  --   "lilydjwg/fcitx.vim",
+  --   lazy = false,
+  -- },
   { "nvim-tree/nvim-web-devicons", lazy = true },
 }

@@ -3,10 +3,18 @@ colorscheme:
     snacks
 
 editor:
-    fzf-lua -> telescope
 
 lsp:
     mason
 
-# 
+auto-completion:
 
+snippet:
+
+ai
+
+other:
+    input-method: fcitx + vim-barbaric
+    icon
+    lualine
+    bufferline

@@ -45,12 +45,9 @@ return {
 	  "hrsh7th/cmp-nvim-lsp",
 	  "hrsh7th/cmp-nvim-lua",
 	  "saadparwaiz1/cmp_luasnip",
-    -- "L3MON4D3/LuaSnip",
+    "L3MON4D3/LuaSnip",
+    -- "rafamadriz/friendly-snippets",
   },
-  -- require("luasnip/loaders/from_vscode").lazy_load(),
-  -- require("luasnip.loaders.from_vscode").lazy_load({
-  --   paths = { vim.fn.stdpath("config") .. "/snippets" },
-  -- }),
   config = function(plugin, opts)
     local cmp = require("cmp")
     local luasnip = require("luasnip")
