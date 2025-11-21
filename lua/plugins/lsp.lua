@@ -21,22 +21,46 @@ return {
       },
     },
     config = function()
-      require("lspconfig").lua_ls.setup({})
-      -- vim.lsp.config.lua_ls.setup({})
-      require("lspconfig").pylsp.setup({
-      -- vim.lsp.config.pylsp.setup({
+      local ts_ls_config = {
+        settings = {
+          typescript = {
+            inlayHints = {
+              includeInlayParameterNameHints = "all",
+              includeInlayParameterNameHintsWhenArgumentMatchesName = false,
+              includeInlayFunctionParameterTypeHints = true,
+              includeInlayVariableTypeHints = true,
+              includeInlayPropertyDeclarationTypeHints = true,
+              includeInlayFunctionLikeReturnTypeHints = true,
+              includeInlayEnumMemberValueHints = true,
+            },
+          },
+          javascript = {
+            inlayHints = {
+              includeInlayParameterNameHints = "all",
+              includeInlayParameterNameHintsWhenArgumentMatchesName = false,
+              includeInlayFunctionParameterTypeHints = true,
+              includeInlayVariableTypeHints = true,
+              includeInlayPropertyDeclarationTypeHints = true,
+              includeInlayFunctionLikeReturnTypeHints = true,
+              includeInlayEnumMemberValueHints = true,
+            },
+          },
+        },
+      }
+      vim.lsp.config("ts_ls", ts_ls_config)
+      vim.lsp.config("lua_ls", {})
+      local pylsp_config = {
         settings = {
           pylsp = {
             configuationSources = { "pycodestyle" },
             pycodestyle = {
               maxLineLength = 120,
-            }
-          }
-        }
-      })
-      -- require("lspconfig").pyright.setup({})
-      require("lspconfig").pyright.setup({
-      -- vim.lsp.config.pyright.setup({
+            },
+          },
+        },
+      }
+      require("lspconfig").pylsp.setup(pylsp_config)
+      local pyright_config = {
         settings = {
           python = {
             analysis = {
@@ -44,10 +68,11 @@ return {
               diagnosticMode = "workspace",
               typeCheckingMode = "off",
               useLibraryCodeForTypes = false,
-            }
-          }
-        }
-      })
+            },
+          },
+        },
+      }
+      require("lspconfig").pyright.setup(pyright_config)
     end,
   }
 }
