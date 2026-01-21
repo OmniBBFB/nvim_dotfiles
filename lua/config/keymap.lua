@@ -1,6 +1,6 @@
 local is_mac = vim.fn.has("mac") == 1
-local nvim_dir = "~/.config/nvim"
-local markdown_dir = "~/vaults"
+local nvim_dir = "~/.config/nvim/"
+local markdown_dir = "~/vaults/markdown/"
 
 if is_mac == 1 then
   vim.keymap.set({ "n", "i" }, "<D-s>", function()
@@ -15,6 +15,8 @@ end, { desc = "Save all files" })
 vim.keymap.set("n", "<C-a>", "ggVG", { noremap = true, silent = false, desc = "Select all" })
 vim.keymap.set("n", "G", "Gzz", { noremap = true, silent = false, desc = "G = G + zz" })
 vim.keymap.set("n", "<C-h>", "<C-w>h", { noremap = true, silent = false, desc = "switch to left window" })
+vim.keymap.set("n", "<C-j>", "<C-w>j", { noremap = true, silent = false, desc = "switch to down window" })
+vim.keymap.set("n", "<C-k>", "<C-w>k", { noremap = true, silent = false, desc = "switch to up window" })
 vim.keymap.set("n", "<C-l>", "<C-w>l", { noremap = true, silent = false, desc = "switch to right window" })
 -- vim.keymap.set("i", "jj", "<Esc>", { noremap = true, silent = false }, { desc = "jj = <esc>" })
 vim.keymap.set("n", "<leader>ypc", "yypkgccj", { remap = true, silent = false, desc = "yyp k gcc j" })

@@ -24,6 +24,12 @@ return {
     end, {}),
   }),
 
+  postfix(".quote", {
+    f(function(_, parent)
+      return "`" .. parent.snippet.env.POSTFIX_MATCH .. "`"
+    end, {}),
+  }),
+
   s("todo", {t("- [ ] "), i(0)}),
 
   s("pbb", {t("\\left( "), i(0), t(" \\right)")}),
@@ -90,6 +96,12 @@ return {
   s("chi", {t("\\chi"), i(0)}),
   s("psi", {t("\\psi"), i(0)}),
   s("omega", {t("\\omega"), i(0)}),
+  s("txt", {t("\\text{"), i(0), t("}")}),
+  s("mbf", {t("\\mathbf{"), i(0), t("}")}),
+  s("mbb", {t("\\mathbb{"), i(0), t("}")}),
+  s("mrm", {t("\\mathrm{"), i(0), t("}")}),
+  s("mcal", {t("\\mathcal{"), i(0), t("}")}),
+  s("mfrak", {t("\\mathfrak{"), i(0), t("}")}),
 
   s("sum", {t("\\sum"), i(0)}),
   s("int", {t("\\int_{"), i(1), t("}^{"), i(2), t("}"), i(0)}),

@@ -47,8 +47,11 @@ return {
           },
         },
       }
-      vim.lsp.config("ts_ls", ts_ls_config)
-      vim.lsp.config("lua_ls", {})
+      -- vim.lsp.config("ts_ls", ts_ls_config)
+      require("lspconfig").ts_ls.setup(ts_ls_config)
+      local lua_ls_config = {}
+      -- vim.lsp.config("lua_ls", lua_ls_config)
+      require("lspconfig").lua_ls.setup(lua_ls_config)
       local pylsp_config = {
         settings = {
           pylsp = {
@@ -73,6 +76,10 @@ return {
         },
       }
       require("lspconfig").pyright.setup(pyright_config)
+      local solagraph_config = {}
+      require("lspconfig").solagraph.setup(solagraph_config)
+      local ruby_ls_config = {}
+      require("lspconfig").ruby_ls.setup(ruby_ls_config)
     end,
   }
 }

@@ -28,11 +28,9 @@ return {
     logger.warning("<>", <>)
   ]],
   { i(1, "msg"), i(2, "args") },
-  { delimiters = "<>"})),
+  { delimiters = "<>" })),
 
   s("scn", t("self.__class__.__name__")),
-
-  s("tbd", t("TODO: to be deprecated")),
 
   s("dsa", t("Dict[str, Any]")),
 
@@ -40,6 +38,12 @@ return {
     print("xxx <>", <>)
   ]],
   { i(1, "msg"), i(2, "args") },
-  { delimiters = "<>"})),
+  { delimiters = "<>" })),
+
+  s("ti", fmt([[
+    t<> = time.time()
+  ]],
+  { i(1, "i") },
+  { delimiters = "<>" })),
 }
 
