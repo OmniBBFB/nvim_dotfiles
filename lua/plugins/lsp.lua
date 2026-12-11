@@ -76,10 +76,52 @@ return {
         },
       }
       require("lspconfig").pyright.setup(pyright_config)
-      local solagraph_config = {}
-      require("lspconfig").solagraph.setup(solagraph_config)
-      local ruby_ls_config = {}
-      require("lspconfig").ruby_ls.setup(ruby_ls_config)
+      -- local solagraph_config = {}
+      -- require("lspconfig").solagraph.setup(solagraph_config)
+      -- local ruby_ls_config = {}
+      -- require("lspconfig").ruby_ls.setup(ruby_ls_config)
+      -- local typst_ls_config = {
+      --   cmd = { "typst-lsp" },  -- LSP 可执行文件路径，默认已加入 PATH 则无需修改
+      --   filetypes = { "typst" },
+      --   root_dir = require("lspconfig").util.root_pattern("*.typ", "pyproject.toml", ".git"),
+      --   settings = {
+      --     typst = {
+      --       -- 启用格式化功能
+      --       formatter = {
+      --         enable = true,
+      --       },
+      --       -- 配置 Typst 编译器路径（如果不在 PATH 中）
+      --       compiler = {
+      --         path = "typst",
+      --       },
+      --       -- 启用代码操作（如导入缺失的包）
+      --       code_actions = {
+      --         enable = true,
+      --       },
+      --     },
+      --   },
+      -- }
+      -- require("lspconfig").typst_lsp.setup(typst_ls_config)
+      local tinymist_config = {
+        settings = {
+          tinymist =  {
+            formatterMode = "typstyle",
+            exportPdf = "onType",
+            semanticTokens = "disable"
+          }
+        }
+      }
+      require("lspconfig").tinymist.setup(tinymist_config)
+      local clangd_config = {
+        cmd = {
+          "clangd",
+          "--background-index",
+          "--clang-tidy",
+          "--completion-style=detailed",
+          "--header-insertion=iwyu",
+        }
+      }
+      require("lspconfig").clangd.setup(clangd_config)
     end,
   }
 }

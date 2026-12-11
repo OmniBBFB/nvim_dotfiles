@@ -3,11 +3,14 @@ vim.opt.shiftwidth = 2      -- 设置缩进时使用 2 个空格
 vim.opt.expandtab = true    -- 将 Tab 键转换为空格
 vim.opt.softtabstop = 2     -- 设置软 Tab 键为 2 个空格
 vim.opt.guifont = "Iosevka Nerd Font"  -- display Nerd Font Icon correctly
+vim.opt.termguicolors = true
 vim.opt.clipboard = "unnamedplus"      -- 使用系统剪切板
 vim.opt.number = true
+vim.opt.ttimeout = true
+vim.opt.ttimeoutlen = 10
+vim.opt.conceallevel = 3
 
 
 require("config.lazy")
 require("config.keymap")
 require("config.autocmd")
-

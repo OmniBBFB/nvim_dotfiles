@@ -1,6 +1,7 @@
 return {
   {
     "folke/tokyonight.nvim",
+    priority = 1,
     lazy = false, -- make sure we load this during startup if it is your main colorscheme
     config = function()
       -- load the colorscheme here
